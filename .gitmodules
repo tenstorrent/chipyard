@@ -170,3 +170,6 @@
 [submodule "sims/whisper"]
 	path = sims/whisper
 	url = git@github.com:tenstorrent/whisper.git
+[submodule "catscan"]
+	path = catscan
+	url = https://github.com/AmpereComputing/catscan.git
