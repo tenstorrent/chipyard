@@ -201,6 +201,22 @@ class MegaBoomV4VectorWideConfig extends Config(
   new chipyard.config.WithSystemBusWidth(128) ++
   new chipyard.config.AbstractConfig)
 
+class MegaBoomV4VectorWideSrcReuseConfig extends Config(
+  new boom.v4.common.WithSrcReuse ++
+  new MegaBoomV4VectorWideConfig)
+
+class MegaBoomV4VectorWideSrcReuseFwdConfig extends Config(
+  new boom.v4.common.WithSrcReuse(srcReuseFwd = true) ++
+  new MegaBoomV4VectorWideConfig)
+
+class MegaBoomV4VectorWideSrcReusePreReadyConfig extends Config(
+  new boom.v4.common.WithSrcReuse(srcReusePreReady = true) ++
+  new MegaBoomV4VectorWideConfig)
+
+class MegaBoomV4VectorWideSrcReuseFullConfig extends Config(
+  new boom.v4.common.WithSrcReuse(srcReusePreReady = true, srcReuseFwd = true) ++
+  new MegaBoomV4VectorWideConfig)
+
 class MegaBoomV4VectorWidePipeViewConfig extends Config(
   new boom.v4.common.WithBoomPipeViewPrintf ++                      // per-stage O3PV printfs for catscan
   new MegaBoomV4VectorWideConfig)
