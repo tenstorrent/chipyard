@@ -201,6 +201,16 @@ class MegaBoomV4VectorWideConfig extends Config(
   new chipyard.config.WithSystemBusWidth(128) ++
   new chipyard.config.AbstractConfig)
 
+// Dual-HXI (port 1 = crypto): numHxi = 2, srcReuse on, hxi1Zvkb left at its default (false).
+class MediumBoomV4VectorHxi2Config extends Config(
+  new boom.v4.common.WithHxi2 ++
+  new boom.v4.common.WithSrcReuse ++
+  new MediumBoomV4VectorConfig)
+
+class MegaBoomV4VectorWideHxi2Config extends Config(
+  new boom.v4.common.WithHxi2 ++
+  new MegaBoomV4VectorWideSrcReuseConfig)
+
 class MegaBoomV4VectorWideSrcReuseConfig extends Config(
   new boom.v4.common.WithSrcReuse ++
   new MegaBoomV4VectorWideConfig)
